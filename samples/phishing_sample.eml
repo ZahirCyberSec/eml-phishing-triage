@@ -1,0 +1,25 @@
+Received: from mail.evil-host.xyz (unknown [185.220.101.45]) by mx.example.com; Mon, 24 Nov 2025 09:12:01 +0000
+Authentication-Results: mx.example.com; spf=fail smtp.mailfrom=secure-paypa1.xyz; dkim=none; dmarc=fail
+Return-Path: <bounce@secure-paypa1.xyz>
+From: "PayPal Support <support@paypal.com>" <noreply@secure-paypa1.xyz>
+Reply-To: helpdesk@gmail.com
+To: victim@example.com
+Subject: URGENT: Account suspended - verify your password
+Date: Mon, 24 Nov 2025 09:11:00 +0000
+Message-ID: <abc123@secure-paypa1.xyz>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="BOUNDARY"
+
+--BOUNDARY
+Content-Type: text/html; charset="utf-8"
+
+<html><body><p>Your account is suspended. Action required within 24 hours.</p>
+<p><a href="http://185.220.101.45/login">https://www.paypal.com/signin</a></p>
+<p>Also visit http://bit.ly/3xYzAbc to confirm your identity.</p></body></html>
+--BOUNDARY
+Content-Type: application/octet-stream; name="invoice.pdf.exe"
+Content-Disposition: attachment; filename="invoice.pdf.exe"
+Content-Transfer-Encoding: base64
+
+RkFLRS1NQUxXQVJFLVNBTVBMRS1OT1QtUkVBTA==
+--BOUNDARY--

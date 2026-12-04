@@ -1,0 +1,124 @@
+{
+  "email": {
+    "file": "phishing_sample.eml",
+    "subject": "URGENT: Account suspended - verify your password",
+    "date": "Mon, 24 Nov 2025 09:11:00 +0000",
+    "message_id": "<abc123@secure-paypa1.xyz>",
+    "from_display": "PayPal Support <support@paypal.com>",
+    "from_addr": "noreply@secure-paypa1.xyz",
+    "to": [
+      "victim@example.com"
+    ],
+    "reply_to": "helpdesk@gmail.com",
+    "return_path": "bounce@secure-paypa1.xyz",
+    "x_mailer": "",
+    "auth": {
+      "spf": "fail",
+      "dkim": "none",
+      "dmarc": "fail"
+    },
+    "received_ips": [
+      "185.220.101.45"
+    ],
+    "body_text": "",
+    "body_html": "<html><body><p>Your account is suspended. Action required within 24 hours.</p>\n<p><a href=\"http://185.220.101.45/login\">https://www.paypal.com/signin</a></p>\n<p>Also visit http://bit.ly/3xYzAbc to confirm your identity.</p></body></html>",
+    "attachments": [
+      {
+        "filename": "invoice.pdf.exe",
+        "content_type": "application/octet-stream",
+        "size": 28,
+        "sha256": "81683ae8dd345be9d73f28dbde65d49aee94b0727a0b3205f361a94462ade293",
+        "md5": "96cb331a92cc3f05eb5f917e959a768a"
+      }
+    ]
+  },
+  "iocs": {
+    "urls": [
+      "http://185.220.101.45/login",
+      "https://www.paypal.com/signin",
+      "http://bit.ly/3xYzAbc"
+    ],
+    "domains": [
+      "bit.ly",
+      "secure-paypa1.xyz"
+    ],
+    "impersonated_domains": [
+      "www.paypal.com"
+    ],
+    "ips": [
+      "185.220.101.45"
+    ],
+    "emails": [
+      "helpdesk@gmail.com",
+      "noreply@secure-paypa1.xyz"
+    ],
+    "anchors": [
+      [
+        "http://185.220.101.45/login",
+        "https://www.paypal.com/signin"
+      ]
+    ],
+    "hashes": [
+      {
+        "filename": "invoice.pdf.exe",
+        "sha256": "81683ae8dd345be9d73f28dbde65d49aee94b0727a0b3205f361a94462ade293"
+      }
+    ]
+  },
+  "score": 100,
+  "verdict": "HIGH RISK - likely phishing",
+  "findings": [
+    [
+      15,
+      "SPF check result: fail"
+    ],
+    [
+      15,
+      "DMARC check result: fail"
+    ],
+    [
+      15,
+      "Reply-To domain (gmail.com) differs from From domain (secure-paypa1.xyz)"
+    ],
+    [
+      15,
+      "Display name contains a different email address (spoofing)"
+    ],
+    [
+      20,
+      "URL uses a raw IP address: http://185.220.101.45/login"
+    ],
+    [
+      5,
+      "Unencrypted HTTP link: http://185.220.101.45/login"
+    ],
+    [
+      10,
+      "URL shortener used: bit.ly"
+    ],
+    [
+      5,
+      "Unencrypted HTTP link: http://bit.ly/3xYzAbc"
+    ],
+    [
+      20,
+      "Link text shows www.paypal.com but goes to 185.220.101.45"
+    ],
+    [
+      10,
+      "Urgency language: urgent, within 24 hours, account suspended, action required"
+    ],
+    [
+      10,
+      "Credential-harvesting language: verify your, confirm your, password, login"
+    ],
+    [
+      25,
+      "Dangerous attachment type: invoice.pdf.exe"
+    ],
+    [
+      20,
+      "Double extension (disguised file): invoice.pdf.exe"
+    ]
+  ]
+}

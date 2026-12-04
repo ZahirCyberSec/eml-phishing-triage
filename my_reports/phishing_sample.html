@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<title>Phishing Investigation - phishing_sample.eml</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;margin:2rem auto;max-width:900px;color:#222}
+h1{margin-bottom:0} .badge{background:#c0392b;color:#fff;padding:.4rem .8rem;border-radius:6px;font-weight:bold}
+table{border-collapse:collapse;width:100%;margin:.5rem 0 1.5rem}td,th{border:1px solid #ccc;padding:.4rem;text-align:left;vertical-align:top}
+code{word-break:break-all;font-size:.85em}</style></head><body>
+<h1>Phishing Investigation Report</h1>
+<p>File: <b>phishing_sample.eml</b> &middot; Generated 2026-12-04 01:55</p>
+<p><span class="badge">HIGH RISK - likely phishing</span> &nbsp; Risk score: <b>100/100</b></p>
+<h2>Email details</h2><table>
+<tr><th>Subject</th><td>URGENT: Account suspended - verify your password</td></tr>
+<tr><th>From</th><td>PayPal Support &lt;support@paypal.com&gt; &lt;noreply@secure-paypa1.xyz&gt;</td></tr>
+<tr><th>To</th><td>victim@example.com</td></tr>
+<tr><th>Reply-To</th><td>helpdesk@gmail.com</td></tr>
+<tr><th>Return-Path</th><td>bounce@secure-paypa1.xyz</td></tr>
+<tr><th>Date</th><td>Mon, 24 Nov 2025 09:11:00 +0000</td></tr>
+<tr><th>SPF / DKIM / DMARC</th><td>fail / none / fail</td></tr></table>
+<h2>Findings</h2><table><tr><th>Points</th><th>Indicator</th></tr><tr><td>+15</td><td>SPF check result: fail</td></tr><tr><td>+15</td><td>DMARC check result: fail</td></tr><tr><td>+15</td><td>Reply-To domain (gmail.com) differs from From domain (secure-paypa1.xyz)</td></tr><tr><td>+15</td><td>Display name contains a different email address (spoofing)</td></tr><tr><td>+20</td><td>URL uses a raw IP address: http://185.220.101.45/login</td></tr><tr><td>+5</td><td>Unencrypted HTTP link: http://185.220.101.45/login</td></tr><tr><td>+10</td><td>URL shortener used: bit.ly</td></tr><tr><td>+5</td><td>Unencrypted HTTP link: http://bit.ly/3xYzAbc</td></tr><tr><td>+20</td><td>Link text shows www.paypal.com but goes to 185.220.101.45</td></tr><tr><td>+10</td><td>Urgency language: urgent, within 24 hours, account suspended, action required</td></tr><tr><td>+10</td><td>Credential-harvesting language: verify your, confirm your, password, login</td></tr><tr><td>+25</td><td>Dangerous attachment type: invoice.pdf.exe</td></tr><tr><td>+20</td><td>Double extension (disguised file): invoice.pdf.exe</td></tr></table>
+<h2>IOCs (defanged)</h2>
+<h3>URLs</h3><ul><li>hxxp://185[.]220[.]101[.]45/login</li><li>hxxps://www[.]paypal[.]com/signin</li><li>hxxp://bit[.]ly/3xYzAbc</li></ul>
+<h3>Suspicious domains (block / investigate)</h3><ul><li>bit[.]ly</li><li>secure-paypa1[.]xyz</li></ul>
+<h3>Impersonated domains (shown as link text only, do NOT block)</h3><ul><li>www[.]paypal[.]com</li></ul>
+<h3>IP addresses</h3><ul><li>185[.]220[.]101[.]45</li></ul>
+<h3>Email addresses</h3><ul><li>helpdesk[@]gmail[.]com</li><li>noreply[@]secure-paypa1[.]xyz</li></ul>
+<h2>Attachments</h2><table><tr><th>File</th><th>Bytes</th><th>SHA-256</th></tr><tr><td>invoice.pdf.exe</td><td>28</td><td><code>81683ae8dd345be9d73f28dbde65d49aee94b0727a0b3205f361a94462ade293</code></td></tr></table>
+<h2>Recommended actions</h2><ul><li>Do not click links or open attachments.</li>
+<li>Block the listed domains/IPs and search mail logs for the same sender.</li>
+<li>Check attachment hashes on VirusTotal.</li><li>Report to the user and reset credentials if they interacted.</li></ul>
+</body></html>

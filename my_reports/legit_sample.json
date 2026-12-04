@@ -1,0 +1,47 @@
+{
+  "email": {
+    "file": "legit_sample.eml",
+    "subject": "Meeting notes",
+    "date": "Mon, 24 Nov 2025 09:59:00 +0000",
+    "message_id": "<note1@example.org>",
+    "from_display": "Alice",
+    "from_addr": "alice@example.org",
+    "to": [
+      "bob@example.com"
+    ],
+    "reply_to": "",
+    "return_path": "alice@example.org",
+    "x_mailer": "",
+    "auth": {
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "pass"
+    },
+    "received_ips": [
+      "93.184.216.34"
+    ],
+    "body_text": "Hi Bob, here are the notes from today. See https://example.org/notes for details.\n",
+    "body_html": "",
+    "attachments": []
+  },
+  "iocs": {
+    "urls": [
+      "https://example.org/notes"
+    ],
+    "domains": [
+      "example.org"
+    ],
+    "impersonated_domains": [],
+    "ips": [
+      "93.184.216.34"
+    ],
+    "emails": [
+      "alice@example.org"
+    ],
+    "anchors": [],
+    "hashes": []
+  },
+  "score": 0,
+  "verdict": "LOW RISK",
+  "findings": []
+}
